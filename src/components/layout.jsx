@@ -5,6 +5,7 @@ import { contact } from '../data/profile'
 import Divider from './Divider'
 import BackToTop from './BackToTop'
 import CursorGlow from './CursorGlow'
+import ScrollProgress from './ScrollProgress'
 
 const links = [
   { to: '/projects', label: 'Projects' },
@@ -27,7 +28,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <CursorGlow />
-
+      <ScrollProgress />
       <header className="sticky top-0 z-40 border-b border-layer-3/60 bg-ink/70 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
           <NavLink
