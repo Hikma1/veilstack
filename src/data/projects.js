@@ -33,18 +33,21 @@ export const projects = [
   },
 },
   {
-    slug: 'Tiny-Gpt model',
-    title: 'Tiny-Gpt model',
-    hook: 'TODO: one sentence on the problem this solves',
-    role: 'TODO: your role',
-    stack: ['TODO'],
-    result: 'TODO: what happened, with a number if you have one',
-    repo: '',
-    demo: '',
-    layers: {
-      surface: 'TODO: what it does and who it is for',
-      mechanism: 'TODO: how it works under the hood',
-      core: 'TODO: what went wrong and what you learned',
-    },
+  slug: 'tiny-gpt',
+  title: 'Tiny GPT',
+  hook: 'A small GPT-style language model built from scratch in PyTorch, to understand how transformers actually work.',
+  role: 'TODO: your role, see question 2',
+  stack: ['Python', 'PyTorch', 'tiktoken', 'Streamlit'],
+  result:
+    'Trained from random weights for 100 steps: training loss fell from 11.07 to 9.99 and validation loss ended at 10.04. The text it generates is still incoherent, which is the honest limit of such a small run.',
+  repo: 'https://github.com/Hikma1/TinyGpt',
+  demo: '',
+  layers: {
+    surface:
+      'Tiny GPT is a decoder-only Transformer with about 3.3 million parameters, trained from scratch on Tiny Shakespeare to predict the next token. A Streamlit page lets you type a prompt and see what the model generates.',
+    mechanism:
+      'Text is tokenized with the GPT-2 tokenizer. Each token gets a token embedding and a position embedding, then goes through causal self-attention, where every token can only look at the ones before it, followed by a feed-forward network with layer normalization and residual connections. A final layer scores every possible next token, and the model is trained with cross-entropy loss and the Adam optimizer. It uses a 64-token context, 4 attention heads and a 32-dimension embedding.',
+    core: 'TODO: in your own words, see questions 3 to 6',
   },
+},
 ]
