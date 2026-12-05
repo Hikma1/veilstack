@@ -1,20 +1,21 @@
 export const projects = [
-  {
-    slug: 'email-spam-classifier',
-    title: 'Email Spam Classifier',
-    hook: 'TODO: one sentence on the problem this solves',
-    role: 'TODO: your role',
-    stack: ['TODO'],
-    result: 'TODO: what happened, with a number if you have one',
-    repo: '',
-    demo: '',
-    layers: {
-      surface: 'TODO: what it does and who it is for',
-      mechanism: 'TODO: how it works under the hood',
-      core: 'TODO: what went wrong and what you learned',
-    },
+ {
+  slug: 'email-spam-classifier',
+  title: 'Email Spam Classifier',
+  hook: 'A machine learning app that reads a message and tells you whether it is spam.',
+  role: 'TODO: your role, see question 5',
+  stack: ['Python', 'scikit-learn', 'NLTK', 'Pandas', 'Streamlit'],
+  result: 'TODO: accuracy, see question 3',
+  repo: 'https://github.com/Hikma1/Email-Spam',
+  demo: '',
+  layers: {
+    surface:
+      'You type or paste a message and the app labels it SPAM or NOT SPAM. It was trained on a labelled dataset of messages and has a simple Streamlit page for trying it live.',
+    mechanism:
+      'In a Jupyter notebook the text is cleaned and turned into numbers with a vectorizer, then a classifier learns which patterns go with spam. The trained model and the vectorizer are saved with Pickle. The Streamlit app loads both, transforms whatever you type with the same vectorizer, and shows the prediction. It also checks for empty input first.',
+    core: 'TODO: in your own words, see question 4',
   },
-
+},
 {
   slug: 'tarteeb',
   title: 'Tarteeb',
