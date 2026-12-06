@@ -1,13 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data/projects'
-import Reveal from '../components/Reveal'
 import NotFound from './NotFound'
 
-const layerInfo = [
-  ['surface', 'LAYER 01 · THE SURFACE', 'What it does, and who it is for', 'bg-layer-1'],
-  ['mechanism', 'LAYER 02 · THE MECHANISM', 'How it works under the hood', 'bg-layer-2'],
-  ['core', 'LAYER 03 · THE CORE', 'What went wrong, and what I learned', 'bg-layer-3'],
-]
+const delay = (ms) => ({ animationDelay: `${ms}ms` })
 
 export default function ProjectDetail() {
   const { slug } = useParams()
@@ -16,87 +11,109 @@ export default function ProjectDetail() {
 
   const p = projects[index]
   const next = projects[(index + 1) % projects.length]
+  const steps = p.story ?? []
+  const hasLinks = Boolean(p.demo || p.repo)
+  const total = steps.length + (hasLinks ? 1 : 0)
 
   return (
     <article className="pt-8 pb-20">
       <Link
         to="/projects"
-        className="animate-rise group inline-block font-mono text-xs text-amber"
+        className="animate-rise group inline-block text-sm text-amber"
       >
         <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1">←</span>{' '}
-        ALL CHAPTERS
+        All projects
       </Link>
-      <h1
-        style={{ animationDelay: '100ms' }}
-        className="animate-rise mt-6 font-serif text-5xl md:text-6xl"
-      >
+
+      <h1 style={delay(100)} className="animate-rise mt-6 font-serif text-5xl md:text-6xl">
         {p.title}
       </h1>
-      <p
-        style={{ animationDelay: '200ms' }}
-        className="animate-rise mt-4 max-w-xl text-lg leading-relaxed text-muted"
-      >
-        {p.hook}
-      </p>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-[1fr_300px]">
-        <div className="flex flex-col gap-3">
-          {layerInfo.map(([key, label, question, bg], i) => (
-            <Reveal key={key} delay={i * 100}>
-              <details
-                className={`group rounded-2xl border border-line ${bg} p-5 transition-colors
-                  hover:border-amber/40 open:border-amber/60`}
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between">
-                  <span>
-                    <span className="block font-mono text-xs text-amber">{label}</span>
-                    <span className="mt-1 block text-lg">{question}</span>
-                  </span>
-                  <span className="text-xl text-amber transition-transform duration-300 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 leading-relaxed text-muted">{p.layers[key]}</p>
-              </details>
-            </Reveal>
+      {p.hook && (
+        <p style={delay(200)} className="animate-rise mt-4 max-w-2xl text-xl leading-relaxed text-muted">
+          {p.hook}
+        </p>
+      )}
+
+      {p.role && (
+        <p style={delay(250)} className="animate-rise mt-3 text-muted">
+          {p.role}
+        </p>
+      )}
+
+      {p.stack?.length > 0 && (
+        <ul style={delay(300)} className="animate-rise mt-6 flex flex-wrap gap-2 text-sm">
+          {p.stack.map((t) => (
+            <li key={t} className="rounded-full border border-line bg-layer-2 px-3.5 py-1.5">
+              {t}
+            </li>
           ))}
-        </div>
+        </ul>
+      )}
 
-        <Reveal delay={150}>
-          <aside className="flex flex-col gap-5">
-            <div className="border-t border-line pt-3">
-              <p className="font-mono text-xs text-muted">ROLE</p>
-              <p className="mt-1">{p.role}</p>
-            </div>
-            <div className="border-t border-line pt-3">
-              <p className="font-mono text-xs text-muted">STACK</p>
-              <p className="mt-1">{p.stack.join(' · ')}</p>
-            </div>
-            <div className="border-t border-line pt-3">
-              <p className="font-mono text-xs text-muted">RESULT</p>
-              <p className="mt-1">{p.result}</p>
-            </div>
-            {p.repo && (
-              <a
-                href={p.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-xl bg-amber px-5 py-3 text-center font-semibold text-ink transition duration-300
-                  hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(245,185,76,0.3)]"
-              >
-                View source on GitHub
-              </a>
-            )}
-            <Link
-              to={`/projects/${next.slug}`}
-              className="rounded-xl border border-line px-5 py-3 text-center transition duration-300
-                hover:border-amber hover:text-amber"
-            >
-              Next chapter →
-            </Link>
-          </aside>
-        </Reveal>
-      </div>
+      {total > 0 && (
+        <ol className="mt-12">
+          {steps.map((s, i) => (
+            <li key={s.title} style={delay(350 + i * 120)} className="animate-rise flex gap-5">
+              <div className="flex flex-col items-center">
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-amber font-medium text-ink">
+                  {i + 1}
+                </span>
+                {i < total - 1 && <span className="my-2 w-px flex-1 bg-line" />}
+              </div>
+              <div className={i < total - 1 ? 'pb-10' : ''}>
+                <h2 className="font-serif text-2xl">{s.title}</h2>
+                <p className="mt-2 max-w-2xl text-lg leading-8 text-text/80">{s.text}</p>
+              </div>
+            </li>
+          ))}
+
+          {hasLinks && (
+            <li style={delay(350 + steps.length * 120)} className="animate-rise flex gap-5">
+              <div className="flex flex-col items-center">
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-amber font-medium text-ink">
+                  {steps.length + 1}
+                </span>
+              </div>
+              <div>
+                <h2 className="font-serif text-2xl">Try it</h2>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {p.demo && (
+                    <a
+                      href={p.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-xl bg-amber px-6 py-3 font-semibold text-ink transition duration-300
+                        hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(245,185,76,0.3)]"
+                    >
+                      Open live app
+                    </a>
+                  )}
+                  {p.repo && (
+                    <a
+                      href={p.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-xl border border-line px-6 py-3 transition duration-300
+                        hover:border-amber hover:text-amber"
+                    >
+                      View code on GitHub
+                    </a>
+                  )}
+                </div>
+              </div>
+            </li>
+          )}
+        </ol>
+      )}
+
+      <Link
+        to={`/projects/${next.slug}`}
+        className="mt-14 inline-block rounded-xl border border-line px-6 py-3 transition duration-300
+          hover:border-amber hover:text-amber"
+      >
+        Next project: {next.title} →
+      </Link>
     </article>
   )
 }
