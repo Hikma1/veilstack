@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { contact } from '../data/profile'
+import { contact, socials } from '../data/profile'
 
 const FORM_URL = 'https://formspree.io/f/xxxxxxxx' // paste your Formspree endpoint here, e.g. https://formspree.io/f/xxxxxxx
 
