@@ -1,6 +1,6 @@
 export const intro =
-  "I love back-end architecture, and I'm impressed by how the pieces behind an app fit together."
-
+  "I'm a computer science student at Addis Ababa University, drawn to back-end architecture: the APIs, data and services that make an application work. I'm currently an intern at iCog Labs."
+  
 export const skills = ['Java', 'Python', 'C++', 'JavaScript', 'SQL', 'Arduino', 'Git', 'Postman']
 
 export const languages = ['English', 'Amharic']

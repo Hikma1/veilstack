@@ -1,3 +1,5 @@
+<Seo description="Portfolio of Hikma Ibrahim, a computer science student at Addis Ababa University. Explore her projects, from a full-stack life-management app to a GPT-style model built from scratch." />
+
 import { Link } from 'react-router-dom'
 import LayerStack from '../components/LayerStack'
 import Typewriter from '../components/Typewriter'
