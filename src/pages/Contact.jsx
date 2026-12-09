@@ -35,6 +35,8 @@ export default function Contact() {
         <a className="text-amber underline" href={`mailto:${contact.email}`}>{contact.email}</a>
       </p>
 
+
+    
       {FORM_URL ? (
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
           <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
@@ -72,3 +74,9 @@ export default function Contact() {
     </section>
   )
 }
+export const socials = [
+  { label: 'GitHub', url: 'https://github.com/Hikma1' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/hikma-ibrahim-ahmed-5777ab32b' },
+  { label: 'Telegram', url: '' },
+  { label: 'Instagram', url: '' },
+]
