@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { contact } from '../data/profile'
 
-const FORM_URL = '' // paste your Formspree endpoint here, e.g. https://formspree.io/f/xxxxxxx
+const FORM_URL = 'https://formspree.io/f/xxxxxxxx' // paste your Formspree endpoint here, e.g. https://formspree.io/f/xxxxxxx
 
 export default function Contact() {
   const [status, setStatus] = useState('idle')
@@ -37,6 +37,7 @@ export default function Contact() {
 
       {FORM_URL ? (
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
+          <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
           <label className="flex flex-col gap-2 text-sm">
             Name
             <input name="name" required className={field} />
