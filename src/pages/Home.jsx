@@ -1,4 +1,4 @@
-<Seo description="Portfolio of Hikma Ibrahim, a computer science student at Addis Ababa University. Explore her projects, from a full-stack life-management app to a GPT-style model built from scratch." />
+import Seo from '../components/Seo'
 
 import { Link } from 'react-router-dom'
 import LayerStack from '../components/LayerStack'
@@ -12,6 +12,8 @@ const delay = (ms) => ({ animationDelay: `${ms}ms` })
 export default function Home() {
   return (
     <section className="relative overflow-hidden min-h-[calc(100vh-10rem)] flex flex-col">
+
+      <Seo description="Portfolio of Hikma Ibrahim, a computer science student at Addis Ababa University. Explore her projects, from a full-stack life-management app to a GPT-style model built from scratch." />
       <p
         aria-hidden="true"
         lang="ar"
