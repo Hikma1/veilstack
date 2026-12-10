@@ -12,7 +12,7 @@ export const timeline = [
 ]
 
 // Put your PDF in the public folder, then change this to '/Hikma-Ibrahim-CV.pdf'
-export const cv = ''
+export const cv = '/Hikma-Ibrahim-CV.pdf'
 
 export const contact = {
   email: 'hikma0227@gmail.com',
