@@ -46,21 +46,21 @@ function CoreDiagram() {
       <path d="M132 42v22c0 4 8 7 18 7s18-3 18-7V42" fill="#10131f" />
       <ellipse cx="150" cy="42" rx="18" ry="7" fill="#10131f" stroke="#f5b94c" strokeWidth="1.2" />
       <path d="M132 53c0 4 8 7 18 7s18-3 18-7" fill="none" stroke="#f5b94c" strokeWidth="1.5" />
-      <text x="150" y="88" textAnchor="middle" fontSize="11" fill="#10131f">Database</text>
+      <text x="150" y="90" textAnchor="middle" fontSize="12" fill="#10131f">Database</text>
 
       <path
         d="M20 52C20 40 36 40 46 52C56 64 72 64 72 52C72 40 56 40 46 52C36 64 20 64 20 52Z"
         fill="none" stroke="#10131f" strokeWidth="4" strokeLinecap="round"
       />
       <path d="M29 52h8M33 48v8M55 52h8" stroke="#10131f" strokeWidth="1.8" strokeLinecap="round" />
-      <text x="46" y="88" textAnchor="middle" fontSize="11" fill="#10131f">Arduino</text>
+      <text x="46" y="90" textAnchor="middle" fontSize="12" fill="#10131f">Arduino</text>
 
-    <rect x="228" y="30" width="54" height="16" rx="3" fill="none" stroke="#10131f" strokeWidth="2" />
-    <rect x="228" y="50" width="54" height="16" rx="3" fill="none" stroke="#10131f" strokeWidth="2" />
-    <circle cx="238" cy="38" r="2" fill="#10131f" />
-    <circle cx="238" cy="58" r="2" fill="#10131f" />
-    <path d="M250 38h24M250 58h24" stroke="#10131f" strokeWidth="2" strokeLinecap="round" />
-    <text x="255" y="88" textAnchor="middle" fontSize="11" fill="#10131f">API</text>
+      <rect x="228" y="30" width="54" height="16" rx="3" fill="none" stroke="#10131f" strokeWidth="2" />
+      <rect x="228" y="50" width="54" height="16" rx="3" fill="none" stroke="#10131f" strokeWidth="2" />
+      <circle cx="238" cy="38" r="2" fill="#10131f" />
+      <circle cx="238" cy="58" r="2" fill="#10131f" />
+      <path d="M250 38h24M250 58h24" stroke="#10131f" strokeWidth="2" strokeLinecap="round" />
+      <text x="255" y="90" textAnchor="middle" fontSize="12" fill="#10131f">API</text>
     </svg>
   )
 }
@@ -92,30 +92,34 @@ export default function LayerStack() {
   }
 
   return (
-    <div
-      className="relative h-110 w-110 max-w-full"
-      onPointerDown={(e) => { lastPointer.current = e.pointerType }}
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setSpread(true)}
-      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setSpread(false); reset() }}
-      onPointerMove={handleMove}
-      onClick={() => lastPointer.current !== 'mouse' && setSpread((s) => !s)}
-    >
-      <div className="absolute inset-0 animate-float">
-        <div ref={tilt} className="absolute inset-0 transition-transform duration-200 ease-out">
-          {layers.map((l, i) => (
-            <div
-              key={l.label}
-              style={{
-                translate: `0 ${spread ? i * 14 : 0}px`,
-                animationDelay: `${300 + i * 150}ms`,
-              }}
-              className={`absolute h-50 w-85 animate-rise overflow-hidden rounded-2xl border p-4.5 font-mono text-xs
-                transition-transform duration-500 ease-out ${l.box}`}
-            >
-              {l.label}
-              {l.content}
+    <div className="h-75 w-75 sm:h-110 sm:w-110">
+      <div className="origin-top-left scale-[0.68] sm:scale-100">
+        <div
+          className="relative h-110 w-110"
+          onPointerDown={(e) => { lastPointer.current = e.pointerType }}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setSpread(true)}
+          onPointerLeave={(e) => { if (e.pointerType === 'mouse') setSpread(false); reset() }}
+          onPointerMove={handleMove}
+          onClick={() => lastPointer.current !== 'mouse' && setSpread((s) => !s)}
+        >
+          <div className="absolute inset-0 animate-float">
+            <div ref={tilt} className="absolute inset-0 transition-transform duration-200 ease-out">
+              {layers.map((l, i) => (
+                <div
+                  key={l.label}
+                  style={{
+                    translate: `0 ${spread ? i * 14 : 0}px`,
+                    animationDelay: `${300 + i * 150}ms`,
+                  }}
+                  className={`absolute h-50 w-85 animate-rise overflow-hidden rounded-2xl border p-4.5 font-mono text-xs
+                    transition-transform duration-500 ease-out ${l.box}`}
+                >
+                  {l.label}
+                  {l.content}
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </div>

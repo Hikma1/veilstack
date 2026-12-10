@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { contact, socials } from '../data/profile'
 
-const FORM_URL = '' // paste your Formspree endpoint here, e.g. https://formspree.io/f/xxxxxxxx
+const FORM_URL = 'https://formspree.io/f/xxxxxxxx'
 
 export default function Contact() {
   const [status, setStatus] = useState('idle')
