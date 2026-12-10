@@ -46,6 +46,54 @@
 
 
 }
+@keyframes soft-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes card-rise {
+  0% { opacity: 0; transform: translateY(8px); }
+  20%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes type-line { 0% { width: 0; } 45%, 85% { width: 13ch; } 100% { width: 0; } }
+@keyframes ok-fade { 0%, 45% { opacity: 0; } 55%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ring-out {
+  0% { transform: scale(0.55); opacity: 0.7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes dash-flow { to { stroke-dashoffset: -10; } }
+
+.bar-pulse { animation: soft-pulse 2.4s ease-in-out infinite; }
+.pill-pulse { animation: soft-pulse 2.4s ease-in-out 0.6s infinite; }
+.card-rise { animation: card-rise 3.6s ease-in-out infinite; }
+.code-type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: type-line 5s steps(13) infinite;
+}
+.ok-fade { animation: ok-fade 5s infinite; }
+.db-ring {
+  fill: none;
+  stroke: #10131f;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring-out 2.6s ease-out infinite;
+}
+.flow-line {
+  fill: none;
+  stroke: #10131f;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  animation: dash-flow 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-pulse, .pill-pulse, .card-rise, .ok-fade { animation: none; opacity: 1; }
+  .code-type { animation: none; width: 13ch; }
+  .db-ring { animation: none; opacity: 0.25; }
+  .flow-line { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

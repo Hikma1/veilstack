@@ -33,9 +33,10 @@ export default function Home() {
           >
             I build what lives <em className="text-amber">beneath</em> the surface.
           </h1>
-          <p style={delay(240)} className="animate-rise text-lg text-muted leading-relaxed max-w-lg mt-6">
-            I'm Hikma Ibrahim, a computer science student at Addis Ababa University.
-            This is my work, one layer at a time.
+          <p style={delay(240)} className="animate-rise text-lg text-muted leading-relaxed max-w-xl mt-6">
+            I'm Hikma Ibrahim, a computer science student at Addis Ababa University, currently interning
+            at iCog Labs. My focus is back-end architecture, with interests in AI and blockchain. This is
+            my work, one layer at a time.
           </p>
           <p style={delay(300)} className="animate-rise font-mono text-sm text-muted mt-5">
             Exploring: <Typewriter words={focus} className="text-amber" />
