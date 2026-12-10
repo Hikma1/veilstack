@@ -1,4 +1,4 @@
-import { intro, skills, languages, timeline } from '../data/profile'
+import { intro, skills, languages, timeline, cv } from '../data/profile'
 import Reveal from '../components/Reveal'
 import Timeline from '../components/Timeline'
 
@@ -15,7 +15,7 @@ export default function Core() {
       </p>
 
       <div className="relative">
-        <p className="animate-rise font-mono text-amber text-sm">CHAPTER 03 · THE CORE</p>
+        <p className="animate-rise text-base text-amber">Chapter 3 · The core</p>
         <h1
           style={{ animationDelay: '120ms' }}
           className="animate-rise font-serif text-5xl md:text-6xl mt-3"
@@ -25,12 +25,14 @@ export default function Core() {
 
         <div className="mt-12 grid gap-14 md:grid-cols-[1fr_380px]">
           <div>
-            <Reveal>
-              <p className="max-w-xl text-lg leading-relaxed text-muted">{intro}</p>
-            </Reveal>
+            {intro && (
+              <Reveal>
+                <p className="max-w-xl text-lg leading-relaxed text-muted">{intro}</p>
+              </Reveal>
+            )}
 
             <Reveal delay={100}>
-              <h2 className="mt-10 font-mono text-xs text-muted">STACK</h2>
+              <h2 className="mt-10 font-serif text-2xl">Stack</h2>
               <ul className="mt-3 flex flex-wrap gap-2 text-sm">
                 {skills.map((s) => (
                   <li
@@ -45,13 +47,26 @@ export default function Core() {
             </Reveal>
 
             <Reveal delay={200}>
-              <h2 className="mt-10 font-mono text-xs text-muted">LANGUAGES</h2>
-              <p className="mt-3 font-mono text-sm">{languages.join(' · ')}</p>
+              <h2 className="mt-10 font-serif text-2xl">Languages</h2>
+              <p className="mt-3 text-base">{languages.join(' · ')}</p>
             </Reveal>
+
+            {cv && (
+              <Reveal delay={250}>
+                <a
+                  href={cv}
+                  download
+                  className="mt-8 inline-block rounded-xl bg-amber px-6 py-3 font-semibold text-ink transition duration-300
+                    hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(245,185,76,0.3)]"
+                >
+                  Download CV
+                </a>
+              </Reveal>
+            )}
           </div>
 
           <Reveal delay={150}>
-            <h2 className="mb-5 font-mono text-xs text-muted">TIMELINE</h2>
+            <h2 className="mb-5 font-serif text-2xl">Timeline</h2>
             <Timeline items={timeline} />
           </Reveal>
         </div>
