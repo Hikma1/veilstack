@@ -55,11 +55,12 @@ function CoreDiagram() {
       <path d="M29 52h8M33 48v8M55 52h8" stroke="#10131f" strokeWidth="1.8" strokeLinecap="round" />
       <text x="46" y="88" textAnchor="middle" fontSize="11" fill="#10131f">Arduino</text>
 
-      <rect x="228" y="38" width="54" height="28" rx="3" fill="none" stroke="#10131f" strokeWidth="2" />
-      <rect x="236" y="44" width="12" height="12" fill="#10131f" />
-      <rect x="262" y="41" width="14" height="6" fill="#10131f" />
-      <rect x="262" y="52" width="14" height="6" fill="#10131f" />
-      <text x="255" y="88" textAnchor="middle" fontSize="11" fill="#10131f">Raspberry Pi</text>
+    <rect x="228" y="30" width="54" height="16" rx="3" fill="none" stroke="#10131f" strokeWidth="2" />
+    <rect x="228" y="50" width="54" height="16" rx="3" fill="none" stroke="#10131f" strokeWidth="2" />
+    <circle cx="238" cy="38" r="2" fill="#10131f" />
+    <circle cx="238" cy="58" r="2" fill="#10131f" />
+    <path d="M250 38h24M250 58h24" stroke="#10131f" strokeWidth="2" strokeLinecap="round" />
+    <text x="255" y="88" textAnchor="middle" fontSize="11" fill="#10131f">API</text>
     </svg>
   )
 }

@@ -11,6 +11,9 @@ export const timeline = [
   { when: 'Expected June 2028', what: 'BSc Computer Science, Addis Ababa University' },
 ]
 
+// Put your PDF in the public folder, then change this to '/Hikma-Ibrahim-CV.pdf'
+export const cv = ''
+
 export const contact = {
   email: 'hikma0227@gmail.com',
   github: 'https://github.com/Hikma1',
