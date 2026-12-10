@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { contact, socials } from '../data/profile'
 
-const FORM_URL = 'https://formspree.io/f/xxxxxxxx' // paste your Formspree endpoint here, e.g. https://formspree.io/f/xxxxxxx
+const FORM_URL = '' // paste your Formspree endpoint here, e.g. https://formspree.io/f/xxxxxxxx
 
 export default function Contact() {
   const [status, setStatus] = useState('idle')
@@ -27,17 +27,20 @@ export default function Contact() {
     'w-full rounded-xl border border-line bg-layer-1 px-4 py-3 outline-none focus:border-amber'
 
   return (
-    <section className="pt-6 pb-16 max-w-xl">
-      <p className="font-mono text-amber text-sm">CHAPTER 04 · CONTACT</p>
-      <h1 className="font-serif text-5xl mt-3">Send a signal</h1>
-      <p className="text-muted mt-4">
-        Or write directly:{' '}
-        <a className="text-amber underline" href={`mailto:${contact.email}`}>{contact.email}</a>
-      </p>
+    <section className="max-w-xl pt-6 pb-16">
+      <p className="text-base text-amber">Chapter 4 · Contact</p>
+      <h1 className="mt-3 font-serif text-5xl">Send a signal</h1>
 
+      {contact.email && (
+        <p className="mt-4 text-muted">
+          Or write directly:{' '}
+          <a className="text-amber underline" href={`mailto:${contact.email}`}>
+            {contact.email}
+          </a>
+        </p>
+      )}
 
-    
-      {FORM_URL ? (
+      {FORM_URL && (
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
           <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
           <label className="flex flex-col gap-2 text-sm">
@@ -54,7 +57,7 @@ export default function Contact() {
           </label>
           <button
             disabled={status === 'sending'}
-            className="px-6 py-3.5 bg-amber text-ink rounded-xl font-semibold disabled:opacity-60"
+            className="rounded-xl bg-amber px-6 py-3.5 font-semibold text-ink disabled:opacity-60"
           >
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
@@ -63,20 +66,33 @@ export default function Contact() {
             {status === 'error' && 'Something went wrong. Please email me directly.'}
           </p>
         </form>
-      ) : null}
+      )}
 
-      <ul className="mt-8 flex gap-6 font-mono text-sm">
-        <li><a className="hover:text-amber" href={contact.github} target="_blank" rel="noreferrer">GitHub</a></li>
-        {contact.linkedin && (
-          <li><a className="hover:text-amber" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
-        )}
-      </ul>
+      {socials.some((s) => s.url) && (
+        <div className="mt-10">
+          <h2 className="font-serif text-2xl">Find me online</h2>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {socials
+              .filter((s) => s.url)
+              .map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-xl border border-line bg-layer-1 px-5 py-3
+                      transition duration-300 hover:-translate-y-0.5 hover:border-amber hover:text-amber"
+                  >
+                    {s.label}
+                    <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }
-export const socials = [
-  { label: 'GitHub', url: 'https://github.com/Hikma1' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/hikma-ibrahim-ahmed-5777ab32b' },
-  { label: 'Telegram', url: '' },
-  { label: 'Instagram', url: '' },
-]

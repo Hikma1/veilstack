@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { contact } from '../data/profile'
+import { socials } from '../data/profile'
 
 import Divider from './Divider'
 import BackToTop from './BackToTop'
@@ -87,7 +87,7 @@ export default function Layout() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 font-mono text-xs text-muted md:flex-row md:items-center md:justify-between md:px-10">
           <span>© Hikma Ibrahim</span>
           <a
-            href={contact.github}
+            href={socials.github}
             target="_blank"
             rel="noreferrer"
             className="transition-colors hover:text-amber"
