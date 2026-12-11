@@ -29,3 +29,27 @@ JavaScript
 Git & GitHub
 
 Update this section according to the actual technologies used in the project.
+✨ Features
+
+Personal introduction and profile.
+
+Technical skills and technologies.
+
+Projects showcase.
+
+Responsive and user-friendly design.
+
+Contact and social media links.
+
+📂 Project Structure
+
+portfolio/
+│
+├── index.html
+├── css/
+├── js/
+├── images/
+└── README.md
+
+The structure above is an example. Adjust it to match your repository.
+
