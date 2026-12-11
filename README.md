@@ -53,3 +53,28 @@ portfolio/
 
 The structure above is an example. Adjust it to match your repository.
 
+🚀 Getting Started
+
+To run this project locally:
+
+Clone the repository:
+
+git clone YOUR_REPOSITORY_URL
+
+Navigate to the project directory:
+
+cd portfolio
+
+Open index.html in your browser.
+
+📬 Connect With Me
+
+GitHub: Your GitHub Profile
+
+LinkedIn: Your LinkedIn Profile
+
+Email: Your Email Address
+
+⭐ Thank you for visiting my portfolio repository!
+
+Learning, building, and growing — one project at a time.
