@@ -1,16 +1,31 @@
-# React + Vite
+👋 Hi, I'm Hikma Ibrahim Ahmed
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aspiring Software Developer | Technology Enthusiast | Lifelong Learner
 
-Currently, two official plugins are available:
+Welcome to my personal portfolio repository!
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project showcases my journey in technology, my technical skills, projects, and the things I am passionate about building. It serves as a space to present my work, demonstrate my abilities, and continue growing as a developer.
 
-## React Compiler
+🌐 Live Portfolio
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Visit My Portfolio
 
-## Expanding the Oxlint configuration
+👩‍💻 About Me
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+I'm Hikma, a technology enthusiast passionate about software development, problem-solving, and exploring new technologies.
+
+I enjoy learning, building practical projects, and continuously improving my technical skills. My goal is to turn ideas into useful digital solutions while growing as a developer.
+
+🛠️ Technologies & Tools
+
+Technologies used in this portfolio:
+
+HTML5
+
+CSS3
+
+JavaScript
+
+Git & GitHub
+
+Update this section according to the actual technologies used in the project.
