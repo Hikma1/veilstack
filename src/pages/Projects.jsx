@@ -22,7 +22,7 @@ export default function Projects() {
 
       <ul className="mt-12 grid gap-5 md:grid-cols-2">
         {projects.map((p, i) => {
-          const tags = (p.stack ?? []).filter((t) => !t.startsWith('TODO'))
+          const tags = (p.stack ?? []).filter((t) => !t.startsWith('const tags = p.stack ?? []'))
           return (
             <li key={p.slug}>
               <Reveal delay={i * 100} className="h-full">
