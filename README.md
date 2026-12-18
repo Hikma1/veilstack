@@ -3,6 +3,7 @@
 The personal portfolio of **Hikma Ibrahim**, a computer science student at Addis Ababa University. It tells the story of my work in layers, from the surface down to the core, the way a back-end system is built.
 
 ---
+https://veilstack.vercel.app/
 
 ## Table of contents
 
